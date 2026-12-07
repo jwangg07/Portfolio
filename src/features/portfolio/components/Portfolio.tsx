@@ -2,6 +2,7 @@ import Arrow from '@/components/shared/Arrow'
 import About from '@/components/aboutSection/About'
 import BuildMode from '@/components/buildMode/BuildMode'
 import Contact from '@/components/contactSection/Contact'
+import Experience from '@/components/experienceSection/Experience'
 import Projects from '@/components/projectsSection/Projects'
 import BackToTop from '@/components/shared/BackToTop'
 import { PixelMark } from '@/components/shared/PixelBlocks'
@@ -55,6 +56,7 @@ export default function Portfolio() {
         </section>
 
         <About />
+        <Experience />
         <Projects />
         <Contact />
       </main>

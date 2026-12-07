@@ -357,12 +357,56 @@ button.button {
   color: var(--accent);
 }
 
-.projects-section {
-  padding-block: clamp(54px, 5vw, 78px);
+.experience-section {
+  padding-top: clamp(54px, 5vw, 78px);
 }
 
+.experience-section > .section-title,
 .projects-section > .section-title {
   margin-bottom: 25px;
+}
+
+.experience-entry {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 20px);
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.experience-entry:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+}
+
+.experience-logo {
+  flex: none;
+  border-radius: 9px;
+  background: white;
+  object-fit: contain;
+}
+
+.experience-entry h3 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.experience-entry p {
+  margin-top: 5px;
+  color: var(--muted);
+  font: 13px var(--mono);
+}
+
+.experience-entry .arrow {
+  margin-inline-start: auto;
+  color: var(--accent);
+}
+
+.projects-section {
+  padding-block: clamp(54px, 5vw, 78px);
 }
 
 .project-grid {
@@ -805,7 +849,7 @@ button.button {
   .site-nav {
     grid-row: 2;
     grid-column: 1 / -1;
-    gap: 25px;
+    gap: clamp(14px, 4vw, 25px);
     margin-inline-start: 0;
   }
 

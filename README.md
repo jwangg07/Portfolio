@@ -1,18 +1,21 @@
 # Jerry Wang Portfolio
 
-Next.js App Router portfolio styled with Tailwind CSS.
+A Next.js App Router portfolio with a dark and a light theme. The portfolio is pre-rendered, and Build Mode loads when a visitor opens the game.
 
 ## Project structure
 
 ```text
-public/                         Static files, including the favicon
+assets/projects/                Original project screenshots
+public/                         Portrait, optimized screenshots, and experience illustrations
 src/
-  app/                          Next.js routes, root layout, and global Tailwind entry
-  components/shared/            Reusable shared UI primitives
-  features/portfolio/
-    components/                  Portfolio page composition
-    data/                        Project content
-    types.ts                     Portfolio types
+  app/                          Routes, local fonts, global styles, and print layout
+  components/hero/              Intro and pre-rendered artwork
+  components/projectsSection/   Grid, list, and screenshot viewer
+  components/experienceSection/ Internship details and photo fallbacks
+  components/buildMode/         Game and leaderboard
+  components/shared/            Header, icons, and shared controls
+  content/                      Site copy, links, and project records
+  features/portfolio/           Page composition and types
 ```
 
 ## Development
@@ -23,6 +26,15 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+## Editing the portfolio
+
+- Edit the introduction, resume URL, and contact links in `src/content/site.ts`. Edit project descriptions and links in `src/content/projects.ts`.
+- The optional `previewMotion` values `letter` and `route` are drawn to fit the Mini Mailroom and MailBuds screenshots. Remove the property or update `PreviewMotion.tsx` if the corresponding screenshot changes.
+- The experience section tries the original CaterDash event photos first. The two local illustrations in `public/experience/` cover unavailable photos and browsers with scripting disabled.
+- The four hero pieces are transparent WebPs in `src/components/hero/art/`. CSS handles motion and honors the reduced motion preference. Both themes share the artwork.
+
+Run `npm run lint` and `npm run build` before shipping. Use `npm run start` to check the production build. Test the gallery with arrow keys, Escape, and touch swipes. Check that selecting and copying the page includes all six projects and the internship in either view. Print preview uses the same content in a compact layout.
 
 ## Contact form and leaderboard setup
 

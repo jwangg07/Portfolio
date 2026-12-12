@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   async headers() {
     return [{
       // Every optimized filename includes a content hash; changed images get a new URL.

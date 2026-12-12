@@ -1,0 +1,64 @@
+/* A readable handout from either project layout, using the same text and links. */
+@page { margin: 12mm 14mm; }
+
+@media print {
+  :root, :root[data-theme="light"] {
+    color-scheme: light;
+    --paper: white;
+    --ink: #141722;
+    --muted: #262b39;
+    --soft: #43485b;
+    --line: #c1c8d8;
+    --accent: #3944aa;
+  }
+
+  main { display: flex; flex-direction: column; }
+  main .hero { order: -2; }
+  body { font-size: 10pt; line-height: 1.38; }
+
+  .skip-link, .site-header, .site-footer, dialog, .sky, .hero-actions, .tagline,
+  .hero::before, .hero::after, .current-project, .view-switch, .project-preview,
+  .experience-images, .contact-copy h2, .contact-copy > p, .contact-form, .piece, .arrow, .contact-icon {
+    display: none !important;
+  }
+
+  .page-width { width: 100%; }
+
+  main .hero, main .hero-copy, main .experience-entry, main .about-section, main .contact-section {
+    display: block;
+    background: none;
+    min-height: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  main .portrait { float: right; width: 62pt; margin: 0 0 0 16pt; box-shadow: none; }
+  main .hero h1 { font-size: 27pt; }
+  main .hero-description { font-size: 11pt; line-height: 1.4; text-wrap: wrap; max-width: none; margin: 6pt 0 8pt; }
+  main .section-title { font-size: 16pt; margin-bottom: 9pt; }
+  main :is(.projects-section, .experience-section, .about-section, .contact-section) {
+    padding: 8pt 0;
+    border-top: 1pt solid var(--line);
+    break-inside: avoid;
+  }
+
+  main .projects-heading, main .experience-entry { margin: 0; }
+  main .project-grid[data-view] { grid-template-columns: repeat(2,1fr); gap: 12pt 20pt; }
+  main .project-grid[data-view] .project-card { display: block; border: none; padding: 0; }
+  main .project-grid[data-view] .project-body { display: block; padding: 0; }
+  main .project-grid[data-view] .project-date, main .experience-date { font-size: 8pt; text-align: left; }
+  main .project-grid[data-view] .project-body h3, main .experience-entry h3 { font-size: 12pt; margin: 2pt 0; }
+  main .project-grid[data-view] .project-body .project-description { font-size: 9.5pt; margin: 2pt 0 4pt; }
+  main .project-stack { font-size: 8pt; line-height: 1.35; }
+  main .project-grid[data-view] .project-links { margin: 4pt 0 0; font-size: 8pt; gap: 10pt; }
+  main :is(.project-links, .about-copy, .contact-links) a { min-height: 0; text-decoration: underline; color: var(--accent); }
+
+  main .experience-role { font-size: 10pt; }
+  main .experience-summary { max-width: none; margin-top: 2pt; }
+  main .about-copy { font-size: 10pt; line-height: 1.4; text-wrap: wrap; }
+  main .about-copy p + p { margin-top: 4pt; }
+  main .about-copy a { margin-top: 5pt; font-size: 9pt; }
+  main .contact-section { order: -1; padding: 0 0 12pt; border: 0; }
+  main .contact-links { display: flex; justify-content: space-between; flex-wrap: wrap; }
+  main .contact-links a { font-size: 9pt; }
+}

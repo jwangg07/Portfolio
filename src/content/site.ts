@@ -1,27 +1,28 @@
 export const siteContent = {
   metadata: {
-    title: 'Jerry Wang',
-    description: 'Jerry Wang is a full-stack developer and UBC computer science student. Explore his projects and play a round of Build Mode.',
+    title: 'Jerry Wang · Full-stack developer',
+    description: 'Jerry Wang is a full-stack developer and UBC computer science student. Explore his projects, experience and an interactive falling-block game.',
   },
   header: {
     brand: 'Jerry Wang',
     homeLabel: 'Jerry Wang home',
     navigationLabel: 'Main navigation',
     navigation: [
-      { label: 'About', href: '#about' },
-      { label: 'Experience', href: '#experience' },
       { label: 'Projects', href: '#projects' },
+      { label: 'Experience', href: '#experience' },
+      { label: 'About', href: '#about' },
       { label: 'Contact', href: '#contact' },
     ],
   },
   hero: {
-    greeting: 'Hi, I’m Jerry.',
+    greeting: 'Hi, I’m Jerry Wang',
     headline: 'I fit blocks together.',
-    description: 'Second year computer science student at UBC, interested in building software to automate everyday tasks, and exploring whats possible with AI.',
+    description: 'I’m a full-stack developer studying computer science at UBC. I like automating everyday tasks and experimenting with AI.',
     resumeHref: 'https://drive.google.com/file/d/17rfqfPy_jljDpgBJo4ilXSdHvvtDOYHp/view?usp=drive_link',
   },
   about: {
-    description: 'I’m a second-year Computer Science student at the University of British Columbia. I enjoy building software, exploring new technologies, and turning ideas into projects that solve real problems. Outside of coding, you’ll probably find me playing Tetris or Minesweeper, or on the court playing volleyball and badminton.',
+    description: 'I’m in my second year at the University of British Columbia. Most of my projects start with something I do every day, like sorting email or fitting classes into a weekly schedule.',
+    hobbies: 'Away from the keyboard, you’ll find me on a volleyball or badminton court. Back at my desk, it’s usually Tetris or Minesweeper.',
   },
   contact: {
     heading: 'Let’s get in touch',

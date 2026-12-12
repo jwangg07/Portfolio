@@ -1,30 +1,56 @@
-'use client'
-
 import Image from 'next/image'
 import { useState } from 'react'
+import PreviewMotion from './PreviewMotion'
 import type { PortfolioProject } from '@/features/portfolio/types'
 
-export default function ProjectPreview({ project }: { project: PortfolioProject }) {
+type PreviewProps = {
+  project: PortfolioProject
+  onOpen?: () => void
+}
+
+export default function ProjectPreview({ project, onOpen }: PreviewProps) {
   const [failed, setFailed] = useState(false)
 
+  if (!project.imageSrc || failed) {
+    return (
+      <div className="project-preview project-placeholder">
+        {failed ? 'Preview unavailable' : 'In development'}
+      </div>
+    )
+  }
+
+  const image = (
+    <Image
+      src={project.imageSrc}
+      alt={project.imageAlt || `${project.title} preview`}
+      fill
+      unoptimized
+      className="project-image"
+      onError={() => setFailed(true)}
+    />
+  )
+
+  if (!onOpen) return <div className="project-preview">{image}</div>
+
   return (
-    <div className={`project-preview${!project.imageSrc || failed ? ' project-placeholder' : ''}`}>
-      {project.imageSrc && !failed ? (
-        <Image
-          src={project.imageSrc}
-          alt={project.imageAlt || `${project.title} preview`}
-          fill
-          unoptimized
-          sizes="(min-width: 1192px) 358px, (min-width: 1001px) 32vw, (min-width: 640px) 48vw, 100vw"
-          className="project-image"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        <>
-          <span className="pixel-envelope" aria-hidden="true"><i /><i /></span>
-          <span className="eyebrow">{failed ? 'Preview unavailable' : 'In development'}</span>
-        </>
-      )}
-    </div>
+    <a
+      href={project.imageSrc}
+      className="project-preview"
+      aria-label={`Enlarge ${project.title} preview`}
+      aria-haspopup="dialog"
+      onClick={event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        onOpen()
+      }}
+    >
+      {image}
+      {project.previewMotion && <PreviewMotion effect={project.previewMotion} />}
+      <span className="expand" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5" />
+        </svg>
+      </span>
+    </a>
   )
 }

@@ -54,7 +54,7 @@ export default function Contact() {
           ))}
         </ul>
       </div>
-      <form onSubmit={sendMessage} className="contact-form">
+      <form method="post" onSubmit={sendMessage} className="contact-form">
         <div className="contact-fields">
           <label>Name<input required name="name" maxLength={100} autoComplete="name" /></label>
           <label>Email<input required type="email" name="email" maxLength={254} autoComplete="email" /></label>

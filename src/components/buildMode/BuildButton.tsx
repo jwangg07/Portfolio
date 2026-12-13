@@ -19,7 +19,8 @@ export default function BuildButton() {
     <>
       <button
         type="button"
-        className="button button-outline"
+        className="icon-button button-outline"
+        aria-label={title}
         aria-haspopup="dialog"
         onClick={() => {
           setLoaded(true)
@@ -30,7 +31,6 @@ export default function BuildButton() {
           <path d="M7.2 5.5h9.6c2.1 0 3.1 1.2 3.7 3.6l1.7 7.6c.6 3.3-2.9 4.2-4.9 1.6L15.4 16H8.6l-1.9 2.3c-2 2.6-5.5 1.7-4.9-1.6l1.7-7.6c.6-2.4 1.6-3.6 3.7-3.6Z" />
           <path d="M6 10.8h4m-2-2v4m7-1h.1m2-2h.1" />
         </svg>
-        {title}
       </button>
       <dialog
         ref={dialog}

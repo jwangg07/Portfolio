@@ -288,7 +288,7 @@
   font-weight: 750;
 }
 
-.preview-frame { touch-action: pan-y pinch-zoom; }
+.preview-frame[data-multiple="true"] { touch-action: pan-y pinch-zoom; }
 
 .preview-content .project-preview {
   height: min(62dvh, 60vw);

@@ -24,7 +24,10 @@ export default function About() {
       <div className="about-copy">
         <p>{about.description}</p>
         <p>{about.interests} <a href="#mini-mailroom">Mini Mailroom</a>{about.project}</p>
-        <p>{about.hobbies}</p>
+        <p>
+          I also enjoy playing <a href={about.tetrisHref} target="_blank" rel="noopener noreferrer">Tetris</a> or{' '}
+          <a href={about.minesweeperHref} target="_blank" rel="noopener noreferrer">Minesweeper</a>.
+        </p>
         <a className="about-resume" href={hero.resumeHref} target="_blank" rel="noopener noreferrer">
           View resume <Arrow direction="up-right" />
         </a>

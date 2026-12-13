@@ -229,6 +229,8 @@
   gap: 14px;
 }
 
+.hero-actions .icon-button { width: 48px; height: 48px; }
+
 .scroll-hint {
   position: absolute;
   bottom: 5%;

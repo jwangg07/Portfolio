@@ -12,6 +12,7 @@ export default function ProjectClip({ src, active }: ClipProps) {
     const video = ref.current
     if (!active || !video) return
 
+    let finished = false
     let inView = false
     let timer: number
 
@@ -32,7 +33,13 @@ export default function ProjectClip({ src, active }: ClipProps) {
       else release()
     }
 
+    const finish = () => {
+      finished = true
+      stop()
+    }
+
     const sync = () => {
+      if (finished) return
       if (!inView || document.hidden) {
         stop()
         return
@@ -51,9 +58,11 @@ export default function ProjectClip({ src, active }: ClipProps) {
       inView = entry.isIntersecting
       sync()
     })
+    video.addEventListener('ended', finish)
     observer.observe(video)
     document.addEventListener('visibilitychange', sync)
     return () => {
+      video.removeEventListener('ended', finish)
       observer.disconnect()
       document.removeEventListener('visibilitychange', sync)
       stop()
@@ -67,7 +76,6 @@ export default function ProjectClip({ src, active }: ClipProps) {
       aria-hidden="true"
       muted
       playsInline
-      loop
       preload="none"
       disablePictureInPicture
       onPlaying={event => event.currentTarget.toggleAttribute('data-playing', !event.currentTarget.paused)}

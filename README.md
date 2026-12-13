@@ -39,9 +39,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Run `npm run lint` and `npm run build` before shipping. Use `npm run start` to check the production build. Test the gallery with arrow keys, Escape, and touch swipes. Check that selecting and copying the page includes all six projects and the internship in either view. Print preview uses the same content in a compact layout.
 
+Each gallery opens with the project’s main screenshot. To add more images, place them under `public/projects/` and add `additionalImages: [{ imageSrc: '/projects/detail.webp', imageAlt: 'Description of this view' }]` to the corresponding record in `src/content/projects.ts`. Arrows and swipe navigation appear only for projects with multiple images.
+
 ### Project hover previews
 
-Hover a card or tab to one of its links to play its four-second loop. Only the active, visible card loads video. A tap opens the screenshot directly. Paused animations, reduced motion, and the small square list thumbnails keep the still image.
+Hover a card or tab to one of its links to play its four-second animation once. Leaving the card and returning replays it. Only the active, visible card loads video. A tap opens the screenshot directly. Paused animations, reduced motion, and the small square list thumbnails keep the still image.
 
 To restore the original effects across the site, set `videoPreviewsEnabled` to `false` in `src/components/projectsSection/ProjectPreview.tsx`. To restore one card, remove its `previewVideo` field. The original `previewMotion` values keep Mini Mailroom’s letter and MailBuds’ route available. The other cards use the original zoom.
 

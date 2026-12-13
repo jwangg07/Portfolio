@@ -9,8 +9,6 @@ import type { PortfolioProject } from '@/features/portfolio/types'
 import ProjectPreview from './ProjectPreview'
 import './Projects.css'
 
-const previews = projects.filter(project => project.imageSrc)
-
 function ProjectLinks({ project }: { project: PortfolioProject }) {
   const links = [
     { label: 'Live demo', href: project.projectUrl },
@@ -39,21 +37,25 @@ export default function Projects() {
   const [list, setList] = useState(false)
   const [active, setActive] = useState<PortfolioProject | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
-  const [index, setIndex] = useState(-1)
+  const [selected, setSelected] = useState<PortfolioProject | null>(null)
+  const [index, setIndex] = useState(0)
   const swipe = useRef<{ x: number; y: number } | null>(null)
-  const selected = previews[index]
+  const images = selected ? [{ imageSrc: selected.imageSrc, imageAlt: selected.imageAlt }, ...(selected.additionalImages ?? [])] : []
 
   function leave(project: PortfolioProject) {
     setActive(current => current === project ? null : current)
   }
 
   function showPreview(project: PortfolioProject) {
-    setIndex(previews.indexOf(project))
+    setSelected(project)
+    setIndex(0)
+    swipe.current = null
     dialog.current?.showModal()
   }
 
   function step(direction: number) {
-    setIndex(current => (current + direction + previews.length) % previews.length)
+    if (images.length < 2) return
+    setIndex(current => (current + direction + images.length) % images.length)
   }
 
   return (
@@ -99,8 +101,8 @@ export default function Projects() {
       <dialog
         ref={dialog}
         className="preview-dialog"
-        aria-label="Project screenshots"
-        onClose={() => setIndex(-1)}
+        aria-labelledby="preview-title"
+        onClose={() => setSelected(null)}
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}
         onKeyDown={event => {
           if (event.key === 'ArrowLeft') step(-1)
@@ -110,11 +112,11 @@ export default function Projects() {
         <CloseButton label="Close preview" />
         {selected && (
           <div className="preview-content">
-            <h3 className="preview-title" aria-live="polite">{selected.title}</h3>
+            <h3 id="preview-title" className="preview-title">{selected.title}</h3>
             <div
-              className="preview-frame"
+              className="preview-frame" data-multiple={images.length > 1}
               onPointerDown={event => {
-                swipe.current = event.pointerType === 'touch' && event.isPrimary
+                swipe.current = images.length > 1 && event.pointerType === 'touch' && event.isPrimary
                   ? { x: event.clientX, y: event.clientY }
                   : null
               }}
@@ -128,15 +130,15 @@ export default function Projects() {
                 if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) step(dx > 0 ? -1 : 1)
               }}
             >
-              <ProjectPreview key={selected.title} project={selected} />
+              <ProjectPreview key={index} project={{ ...selected, ...images[index] }} />
             </div>
             <div className="preview-controls">
               <ProjectLinks project={selected} />
-              {previews.length > 1 && (
+              {images.length > 1 && (
                 <div className="preview-pagination">
-                  <button type="button" className="icon-button" aria-label="Previous project" onClick={() => step(-1)}><Arrow direction="left" /></button>
-                  <span>{index + 1} / {previews.length}</span>
-                  <button type="button" className="icon-button" aria-label="Next project" onClick={() => step(1)}><Arrow /></button>
+                  <button type="button" className="icon-button" aria-label="Previous image" onClick={() => step(-1)}><Arrow direction="left" /></button>
+                  <span aria-live="polite">{index + 1} / {images.length}</span>
+                  <button type="button" className="icon-button" aria-label="Next image" onClick={() => step(1)}><Arrow /></button>
                 </div>
               )}
             </div>

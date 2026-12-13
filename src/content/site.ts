@@ -24,7 +24,8 @@ export const siteContent = {
     description: 'Hi, I’m Jerry! I’m a second-year computer science student at the University of British Columbia.',
     interests: 'I like automating everyday tasks and experimenting with AI. Right now I’m building',
     project: ', a Gmail client that turns your inbox into a pixel-art post office.',
-    hobbies: 'When I’m away from my desk, I’m usually playing volleyball or badminton. When I’m back, it’s Tetris or Minesweeper.',
+    tetrisHref: 'https://ch.tetr.io/u/jewwey',
+    minesweeperHref: 'https://minesweeper.online/player/24734071',
   },
   contact: {
     heading: 'Let’s get in touch',

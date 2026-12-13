@@ -5,6 +5,7 @@ export type PortfolioProject = {
   stack: string
   imageSrc?: string
   imageAlt?: string
+  additionalImages?: { imageSrc: string, imageAlt: string }[]
   previewVideo?: string
   previewMotion?: 'letter' | 'route'
   githubUrl: string

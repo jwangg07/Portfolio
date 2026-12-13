@@ -93,21 +93,6 @@ body:has(dialog[open]) [data-ambient] { --ambient: paused; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll(root)) {
-    html:not([data-motion="off"]) .site-header::after {
-      content: "";
-      display: block;
-      position: absolute;
-      inset: 100% 0 auto;
-      height: 2px;
-      transform-origin: left;
-      background: linear-gradient(90deg, var(--lavender), var(--aqua), var(--accent));
-      animation: reading-progress linear both;
-      animation-timeline: scroll(root);
-    }
-    @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  }
-
   @supports (animation-timeline: view()) {
     .section-title .piece {
       animation: slot-in linear both;

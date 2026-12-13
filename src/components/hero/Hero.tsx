@@ -1,6 +1,7 @@
 import Arrow from '@/components/shared/Arrow'
 import BuildButton from '@/components/buildMode/BuildButton'
 import { siteContent } from '@/content/site'
+import NowPlaying from './NowPlaying'
 import './Hero.css'
 
 export default function Hero() {
@@ -22,6 +23,7 @@ export default function Hero() {
       <div className="hero-copy">
         <h1 id="intro-title">{hero.name}<span>.</span></h1>
         <p className="hero-description">{hero.role} <span aria-hidden="true">✦</span> {hero.school}</p>
+        {process.env.LISTENBRAINZ_USERNAME?.trim() && <NowPlaying />}
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">Explore projects <Arrow direction="down" /></a>
           <BuildButton />

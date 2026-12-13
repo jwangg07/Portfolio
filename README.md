@@ -9,7 +9,7 @@ assets/projects/                Original project screenshots
 public/                         Portrait, optimized screenshots, and experience illustrations
 src/
   app/                          Routes, local fonts, global styles, and print layout
-  components/hero/              Intro and pre-rendered artwork
+  components/hero/              Intro, ListenBrainz status, and pre-rendered artwork
   components/aboutSection/      Bio and portrait
   components/projectsSection/   Grid, list, and screenshot viewer
   components/experienceSection/ Internship details, company logo, and event images
@@ -38,6 +38,19 @@ Open [http://localhost:3000](http://localhost:3000).
 - `MotionControl.tsx` pauses ambient animations outside the viewport and limits pointer effects to mouse input. The header remembers the visitor’s pause setting. The operating system’s reduced motion setting takes priority.
 
 Run `npm run lint` and `npm run build` before shipping. Use `npm run start` to check the production build. Test the gallery with arrow keys, Escape, and touch swipes. Check that selecting and copying the page includes all six projects and the internship in either view. Print preview uses the same content in a compact layout.
+
+## ListenBrainz listening status
+
+The optional hero widget publishes your current or most recent listen, artist, listening time and a profile link. It uses the [public ListenBrainz API](https://listenbrainz.readthedocs.io/en/latest/users/api/core.html) without an API key or user token.
+
+1. [Create a MusicBrainz account](https://musicbrainz.org/register) and sign in to [ListenBrainz](https://listenbrainz.org/).
+2. Connect Spotify for listening history imports in [Music Services](https://listenbrainz.org/settings/music-services/details/). Play a song and check your ListenBrainz profile. Reconnect when prompted by ListenBrainz. Other connected players can also contribute listens.
+3. Set `LISTENBRAINZ_USERNAME` to your account name in `.env.local`. To link to your Spotify profile instead of your ListenBrainz profile, set `SPOTIFY_PROFILE_URL` to your public Spotify profile link.
+4. Restart `npm run dev` and check `/api/listenbrainz`. For production add the same variables in Vercel under **Settings → Environment Variables** and redeploy. The pre-rendered page omits the widget if the username is missing at build time.
+
+The widget checks every 30 seconds while visible. The equalizer runs only for a live listen. Otherwise the widget uses the latest history timestamp, which can lag actual playback. If there is no history, only the profile link appears. Songs open directly in Spotify when a Spotify track ID is available, or in Spotify search otherwise.
+
+Run `node --test tests/listenbrainz.test.mjs` with Node.js 22.18+ to test with simulated responses.
 
 ## Contact form and leaderboard setup
 

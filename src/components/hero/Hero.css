@@ -284,13 +284,21 @@
   .hero .button svg { width: 16px; }
 }
 
+@media (min-width: 410px) and (max-width: 740px) {
+  .hero:where(:has(.now-playing)) { min-height: clamp(652px, 85svh, 780px); }
+  .sky .block-t { top: 21%; width: 100px; }
+  .sky .block-s { top: 21%; }
+  .sky .block-o { top: 82%; }
+  .sky .block-l { top: 83%; }
+}
+
 /* Use the sides of a landscape phone for the pieces, leaving both actions visible. */
 @media (orientation: landscape) and (min-width: 480px) and (max-width: 1100px) and (max-height: 540px) {
   .hero {
     min-height: max(320px, 100svh);
     padding-block: calc(var(--header-height) + 12px) 50px;
   }
-  .hero h1 { font-size: min(9.6vw, 84px); }
+  .hero h1 { font-size: min(9.6vw, 18svh, 84px); }
   .hero-description { font-size: clamp(15px, 2.65vw, 21px); margin: 9px 0 20px; }
   .hero-actions { gap: 10px; }
   .hero .button { font-size: 13px; padding: 9px 12px; min-height: 44px; gap: 6px; }

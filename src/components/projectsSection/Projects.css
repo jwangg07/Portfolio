@@ -104,6 +104,35 @@
 
 .expand svg { width: 17px; height: 17px; }
 
+/* Keep the original screenshot underneath, including while a clip buffers or fails. */
+.project-clip {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+
+.project-clip[data-playing] { opacity: 1; }
+
+/* Keep the expand icon clear of the text in small list thumbnails. */
+.project-clip + .expand {
+  bottom: min(5%, 13px);
+  right: min(2.8%, 13px);
+  width: clamp(19px, 9.4%, 36px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.project-clip + .expand svg { width: 50%; height: 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not([data-motion="off"]) body:not(:has(dialog[open]))) .project-clip { display: block; }
+}
+
 @media (hover: hover) {
   .expand { transform: translateY(4px); opacity: 0; }
   .project-preview:is(:hover,:focus-visible) .expand { transform: none; opacity: 1; }
@@ -148,7 +177,7 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="off"]) a.project-preview:not(:has(.preview-motion)):is(:hover,:focus-visible) .project-image { scale: 1.04; }
+  html:not([data-motion="off"]) a.project-preview:not(:has(.preview-motion, .project-clip)):is(:hover,:focus-visible) .project-image { scale: 1.04; }
 }
 
 .project-placeholder {
@@ -293,7 +322,7 @@
   [data-view="list"] .project-card { align-items: start; grid-template-columns: 24% 1fr; gap: 14px; }
   [data-view="list"] .project-preview { border-radius: 9px; aspect-ratio: 1; }
   [data-view="list"] #personal-note-taking-app .project-image { transform: scale(1.77); }
-  [data-view="list"] :is(.expand, .preview-motion) { display: none; }
+  [data-view="list"] :is(.expand, .preview-motion, .project-clip) { display: none; }
 }
 
 @media (max-width: 640px) {

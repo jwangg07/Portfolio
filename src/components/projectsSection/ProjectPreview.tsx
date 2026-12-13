@@ -1,14 +1,19 @@
 import Image from 'next/image'
 import { useState } from 'react'
 import PreviewMotion from './PreviewMotion'
+import ProjectClip from './ProjectClip'
 import type { PortfolioProject } from '@/features/portfolio/types'
+
+// Set to false to restore the original letter, route and screenshot zoom effects.
+const videoPreviewsEnabled = true
 
 type PreviewProps = {
   project: PortfolioProject
+  active?: boolean
   onOpen?: () => void
 }
 
-export default function ProjectPreview({ project, onOpen }: PreviewProps) {
+export default function ProjectPreview({ project, active = false, onOpen }: PreviewProps) {
   const [failed, setFailed] = useState(false)
 
   if (!project.imageSrc || failed) {
@@ -47,7 +52,9 @@ export default function ProjectPreview({ project, onOpen }: PreviewProps) {
     >
       <span className="image-surface">
         {image}
-        {project.previewMotion && <PreviewMotion effect={project.previewMotion} />}
+        {videoPreviewsEnabled && project.previewVideo
+          ? <ProjectClip src={project.previewVideo} active={active} />
+          : project.previewMotion && <PreviewMotion effect={project.previewMotion} />}
         <span className="expand" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5" />

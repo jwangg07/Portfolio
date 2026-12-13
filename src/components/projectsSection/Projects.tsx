@@ -37,10 +37,15 @@ function ProjectLinks({ project }: { project: PortfolioProject }) {
 
 export default function Projects() {
   const [list, setList] = useState(false)
+  const [active, setActive] = useState<PortfolioProject | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(-1)
   const swipe = useRef<{ x: number; y: number } | null>(null)
   const selected = previews[index]
+
+  function leave(project: PortfolioProject) {
+    setActive(current => current === project ? null : current)
+  }
 
   function showPreview(project: PortfolioProject) {
     setIndex(previews.indexOf(project))
@@ -69,8 +74,18 @@ export default function Projects() {
       </div>
       <div className="project-grid" data-view={list ? 'list' : 'grid'}>
         {projects.map(project => (
-          <article key={project.title} className="project-card" id={project.title.toLowerCase().replaceAll(/\s+/g, '-')}>
-            <ProjectPreview project={project} onOpen={() => showPreview(project)} />
+          <article
+            key={project.title}
+            className="project-card"
+            id={project.title.toLowerCase().replaceAll(/\s+/g, '-')}
+            onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(project) }}
+            onPointerLeave={event => { if (event.pointerType === 'mouse') leave(project) }}
+            onFocus={event => { if (event.target.matches(':focus-visible')) setActive(project) }}
+            onBlur={event => {
+              if (!event.currentTarget.contains(event.relatedTarget)) leave(project)
+            }}
+          >
+            <ProjectPreview project={project} active={!selected && active === project} onOpen={() => showPreview(project)} />
             <div className="project-body">
               {project.date && <p className="project-date">{project.date}</p>}
               <h3>{project.title}</h3>

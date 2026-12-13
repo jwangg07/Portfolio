@@ -32,12 +32,20 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Editing the portfolio
 
 - Edit the introduction, resume URL, and contact links in `src/content/site.ts`. Edit project descriptions and links in `src/content/projects.ts`.
-- The optional `previewMotion` values `letter` and `route` are drawn to fit the Mini Mailroom and MailBuds screenshots. Remove the property or update `PreviewMotion.tsx` if the corresponding screenshot changes.
+- Each project's optional `previewVideo` in `src/content/projects.ts` points to a silent hover loop. The screenshot remains the link target and gallery image.
 - The experience section uses the logo and photos from CaterDash’s website. A monogram and two illustrations in `public/experience/` cover unavailable images and browsers with scripting disabled.
 - The four hero pieces are transparent WebPs in `src/components/hero/art/`. The footer uses one pixel-art skyline per theme in `src/components/footer/art/`. Click or tap the sky, or focus the button and press Enter, to launch fireworks.
 - `MotionControl.tsx` pauses ambient animations outside the viewport and limits pointer effects to mouse input. The header remembers the visitor’s pause setting. The operating system’s reduced motion setting takes priority.
 
 Run `npm run lint` and `npm run build` before shipping. Use `npm run start` to check the production build. Test the gallery with arrow keys, Escape, and touch swipes. Check that selecting and copying the page includes all six projects and the internship in either view. Print preview uses the same content in a compact layout.
+
+### Project hover previews
+
+Hover a card or tab to one of its links to play its four-second loop. Only the active, visible card loads video. A tap opens the screenshot directly. Paused animations, reduced motion, and the small square list thumbnails keep the still image.
+
+To restore the original effects across the site, set `videoPreviewsEnabled` to `false` in `src/components/projectsSection/ProjectPreview.tsx`. To restore one card, remove its `previewVideo` field. The original `previewMotion` values keep Mini Mailroom’s letter and MailBuds’ route available. The other cards use the original zoom.
+
+The titles and punchlines are part of the MP4s. To replace a loop, export a silent 16:9 H.264 MP4 with fast start (the current files are 768 × 432 at 24 fps). Use a new filename in `public/projects/optimized/motion/` and update `previewVideo` to match. This directory uses immutable caching. The current filenames include the first 12 characters of each file’s SHA-256 hash.
 
 ## ListenBrainz listening status
 

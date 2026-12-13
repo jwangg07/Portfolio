@@ -1,9 +1,11 @@
 import About from '@/components/aboutSection/About'
 import Contact from '@/components/contactSection/Contact'
 import Experience from '@/components/experienceSection/Experience'
+import Harbour from '@/components/footer/Harbour'
 import Hero from '@/components/hero/Hero'
 import Projects from '@/components/projectsSection/Projects'
 import Arrow from '@/components/shared/Arrow'
+import { Piece } from '@/components/shared/PixelBlocks'
 import SiteHeader from '@/components/shared/SiteHeader'
 import { siteContent } from '@/content/site'
 
@@ -14,14 +16,21 @@ export default function Portfolio() {
       <SiteHeader />
       <main id="content" tabIndex={-1}>
         <Hero />
-        <Projects />
-        <Experience />
+        <div className="margin-art" aria-hidden="true" data-ambient>
+          <Piece shape="l" />
+          <Piece shape="s" />
+        </div>
         <About />
+        <Experience />
+        <Projects />
         <Contact />
       </main>
-      <footer className="page-width site-footer">
-        <span>{siteContent.footer.copyright}</span>
-        <a href="#top">Back to top <Arrow direction="up" /></a>
+      <footer className="site-footer">
+        <Harbour />
+        <div className="page-width footer-links">
+          <span>{siteContent.footer.copyright}</span>
+          <a href="#top">Back to top <Arrow direction="up" /></a>
+        </div>
       </footer>
     </>
   )

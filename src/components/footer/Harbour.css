@@ -1,0 +1,165 @@
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  color: #fafaff;
+  background: #0b0c0f;
+}
+
+.footer-links {
+  --soft: #a5a9bb;
+  --ink: #fafaff;
+  --accent: #c1fc5a;
+}
+
+.harbour {
+  --scene: url(./art/dusk.webp);
+  position: relative;
+  height: max(272px, 25.56vw);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+[data-theme="light"] .harbour { --scene: url(./art/morning.webp); }
+.harbour::before, .harbour::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.harbour::before {
+  background: var(--scene) center bottom / max(100%, 1065px) 100% no-repeat;
+  image-rendering: pixelated;
+}
+.harbour::after {
+  pointer-events: none;
+  background: linear-gradient(transparent 86%, #0b0c0f 100%);
+}
+
+.ferry-lane {
+  position: absolute;
+  bottom: 15%;
+  width: 100%;
+  height: 11%;
+  pointer-events: none;
+}
+
+.ferry-lane span {
+  display: block;
+  position: absolute;
+  left: 34%;
+  height: 100%;
+  aspect-ratio: 60/25;
+  background: url(./art/ferry.svg) center / contain no-repeat;
+}
+
+.sky-button {
+  position: absolute;
+  inset: 0 0 16%;
+  width: 100%;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sky-button:focus-visible { outline: none; }
+.sky-button:focus-visible .sky-label {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.sky-label {
+  position: absolute;
+  top: 23%;
+  left: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  background: #0d102090;
+  border: 1px solid #c7d4ff47;
+  border-radius: 24px;
+  color: #f5f7ff;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  padding: 8px 17px;
+  transition: opacity .24s, transform .25s, border-color .25s;
+  cursor: pointer;
+}
+
+.sky-label svg { color: var(--accent); }
+[data-theme="light"] .sky-label { background: #ffffffaa; color: var(--ink); border-color: #5a65aa50; }
+.sky-button:hover .sky-label { border-color: var(--accent); transform: translateY(-2px); }
+.sky-button:has(.fireworks) .sky-label { opacity: 0; }
+
+.fireworks {
+  position: absolute;
+  width: clamp(88px, 11vw, 184px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.burst {
+  --delay: 0s;
+  --spark: #d3ff81;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.burst:nth-child(2) { translate: -72% 24%; scale: .7; --delay: .24s; --spark: #70ecff; }
+.burst:nth-child(3) { translate: 78% 13%; scale: .83; --delay: .41s; --spark: #ebadff; }
+[data-theme="light"] .burst:nth-child(1) { --spark: #5143db; }
+[data-theme="light"] .burst:nth-child(2) { --spark: #09738d; }
+[data-theme="light"] .burst:nth-child(3) { --spark: #dc365f; }
+
+.burst::before, .burst::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: url(./art/sparks.svg) center / contain no-repeat;
+  background: var(--spark);
+}
+.burst::after { scale: .7; rotate: 10deg; background: #fff; }
+.burst .piece { width: 22%; color: var(--spark); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ferry-lane {
+    animation: sail 70s -22s linear infinite;
+    animation-play-state: var(--ambient, paused);
+  }
+  html:not([data-motion="off"]) .ferry-lane span {
+    left: 0;
+    animation: waves 3.6s ease-in-out infinite;
+    animation-play-state: var(--ambient, paused);
+  }
+  @keyframes sail { from { transform: translateX(min(-8%, -76px)); } to { transform: translateX(101%); } }
+  @keyframes waves { 50% { transform: translateY(2px) rotate(-2deg); } }
+
+  .burst::before, .burst::after, .burst .piece {
+    animation: bloom 1.55s var(--delay) both;
+  }
+  .burst::after { animation-duration: 1.1s; animation-delay: calc(var(--delay) + .1s); }
+  .burst .piece { animation-name: pop; }
+  @keyframes bloom {
+    0% { opacity: 0; transform: scale(.06); }
+    10% { opacity: 1; }
+    32% { transform: scale(.86); }
+    54% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.12) translateY(16%); }
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: translateY(90%) scale(.2) rotate(-80deg); }
+    15%, 55% { opacity: 1; }
+    30% { transform: translateY(-20%) scale(1.1) rotate(12deg); }
+    100% { opacity: 0; transform: translateY(55%) scale(.7) rotate(-22deg); }
+  }
+}
+
+@media (max-width: 680px) {
+  .sky-label { font-size: 13px; }
+  .ferry-lane { animation-duration: 38s; }
+}
+@media (scripting: none) { .sky-button { display: none; } }

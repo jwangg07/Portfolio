@@ -7,8 +7,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(720px, 90svh, 948px);
-  padding: calc(var(--header-height) + 48px) var(--gutter) clamp(84px, 9.5vh, 128px);
+  min-height: clamp(580px, 86svh, 938px);
+  padding: calc(var(--header-height) + 48px) var(--gutter) clamp(84px, 9.5svh, 128px);
   overflow: hidden;
   isolation: isolate;
   text-align: center;
@@ -79,58 +79,111 @@
   z-index: -1;
 }
 
+/* Separate the initial drop, idle float, and pointer response so each can settle independently. */
 .sky > span {
   position: absolute;
-  display: block;
   aspect-ratio: 1;
-  background: center / contain no-repeat;
   translate: 0 -50%;
+  transition: transform .7s cubic-bezier(.2,.7,.25,1);
 }
 
-.sky .block-t {
-  top: 38%;
-  left: 5%;
-  width: 19.3%;
-  background-image: url(./art/t.webp);
-}
-.sky .block-o {
-  top: 71%;
-  left: 14%;
-  width: 8.8%;
-  background-image: url(./art/o.webp);
-}
-.sky .block-s {
-  top: 30%;
-  right: 9%;
-  width: 14.4%;
-  background-image: url(./art/s.webp);
-}
-.sky .block-l {
-  top: 65%;
-  right: 5%;
-  width: 18.5%;
-  background-image: url(./art/l.webp);
+.sky > span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: center / contain no-repeat;
 }
 
-/* Only the four small, pre-rendered pieces move. No scene or render loop. */
+.block-t { top: 36%; left: 4%; width: 18.8%; --depth: 20px; --sway: 3deg; --speed: 8s; }
+.block-o { top: 71%; left: 14%; width: 8.8%; --depth: -13px; --sway: -6deg; --speed: 6s; }
+.block-s { top: 29%; right: 9%; width: 14.4%; --depth: -18px; --sway: -4deg; --speed: 9s; }
+.block-l { top: 66%; right: 4%; width: 18.5%; --depth: 16px; --sway: 4deg; --speed: 7s; }
+.sky .block-t::before { background-image: url(./art/t.webp); }
+.sky .block-o::before { background-image: url(./art/o.webp); }
+.sky .block-s::before { background-image: url(./art/s.webp); }
+.sky .block-l::before { background-image: url(./art/l.webp); }
+
+.glint {
+  position: absolute;
+  background: #e6eaff;
+  width: clamp(8px, 1vw, 18px);
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%);
+  opacity: .62;
+}
+
+.glint:nth-of-type(1) { top: 24%; left: 32%; }
+.glint:nth-of-type(2) { top: 72%; left: 68%; animation-delay: -3s; }
+.glint:nth-of-type(3) { top: 47%; left: 80%; animation-delay: -1s; }
+.glint:nth-of-type(4) { top: 62%; left: 8%; animation-delay: -2s; }
+[data-theme="light"] .glint { background: white; width: clamp(12px, 1.6vw, 24px); }
+
+.meteor {
+  position: absolute;
+  left: 62%;
+  top: 13%;
+  width: clamp(48px, 8vw, 140px);
+  height: 1.5px;
+  background: linear-gradient(to right, #fff, transparent);
+  opacity: 0;
+  rotate: -32deg;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .sky > span { animation: arrive 1.6s cubic-bezier(.12,.65,.26,1) both; }
+  .sky > span {
+    animation: arrive 1.6s cubic-bezier(.12,.65,.26,1) backwards;
+    transform: translate(calc(var(--depth) * var(--dx, 0)), calc(var(--depth) * var(--dy, 0)));
+  }
+
+  .sky > span::before {
+    animation: bob var(--speed) ease-in-out infinite;
+    animation-play-state: var(--ambient, paused);
+  }
+  .sky .block-o::before, .sky .block-s::before { animation-direction: reverse; }
   .sky .block-o, .sky .block-s { animation-delay: .1s, 0s; }
+
+  .glint {
+    animation-name: sparkle;
+    animation-duration: 5s;
+    animation-iteration-count: infinite;
+    animation-play-state: var(--ambient, paused);
+  }
+
+  .meteor {
+    animation: streak 16s 3s linear infinite;
+    animation-play-state: var(--ambient, paused);
+  }
+
   @keyframes arrive {
     from { transform: translateY(var(--arrival, -34px)) rotate(-9deg); }
-    to { transform: translateY(0) rotate(0); }
   }
+  @keyframes bob {
+    0%, 100% { transform: translateY(-3%) rotate(var(--sway)); }
+    50% { transform: translateY(3%) rotate(calc(-1 * var(--sway))); }
+  }
+  @keyframes sparkle {
+    0%, 100% { opacity: .25; transform: scale(.65); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  @keyframes streak {
+    0% { transform: translateX(100%); opacity: 0; }
+    2% { opacity: .9; }
+    8%, 100% { transform: translateX(-110%); opacity: 0; }
+  }
+
   @supports (animation-timeline: scroll(root)) {
     .sky > span {
       --drift: 60px;
-      animation: arrive 1.6s cubic-bezier(.12,.65,.26,1) both, drift linear both;
+      animation-name: arrive, drift;
       animation-duration: 1.6s, auto;
+      animation-timing-function: cubic-bezier(.12,.65,.26,1), linear;
+      animation-fill-mode: backwards, both;
       animation-timeline: auto, scroll(root);
       animation-range: normal, 0px 820px;
     }
-    .sky .block-o, .sky .block-s { --drift: -94px; }
+    .sky .block-o, .sky .block-s { --drift: -82px; }
     @keyframes drift {
-      to { translate: 0 calc(-50% + var(--drift)); rotate: 16deg; }
+      to { translate: 0 calc(-50% + var(--drift)); rotate: 15deg; }
     }
   }
 }
@@ -141,43 +194,32 @@
   align-items: center;
 }
 
-.portrait {
-  width: clamp(102px, 8.2vw, 134px);
-  aspect-ratio: 1;
-  border: 1px solid #ffffff6b;
-  border-radius: 50%;
-  padding: 5px;
-  background: linear-gradient(145deg, #ffffff26, #ffffff08);
-  box-shadow: 0 8px 32px #05051b33;
-  margin-bottom: 26px;
-}
-.portrait img { height: 100%; width: 100%; object-fit: cover; border-radius: inherit; }
-[data-theme="light"] .portrait { border-color: white; background: #fffb; }
-
-.hero h1, .tagline {
-  text-wrap: balance;
+.hero h1 {
+  font-size: min(9.15vw, 163px);
   font-weight: 800;
-  letter-spacing: -.065em;
-  line-height: 1.06;
+  letter-spacing: -.07em;
+  word-spacing: .082em;
+  line-height: 1.1;
 }
-.hero h1 { font-size: clamp(58px, 5.7vw, 96px); }
+
 .hero h1 span { color: var(--accent); }
-.tagline {
-  margin-top: 8px;
-  font-size: clamp(40px, 4.2vw, 72px);
-  color: #a7abbc;
-  font-weight: 690;
-}
-[data-theme="light"] .tagline { color: var(--accent); }
 
 .hero-description {
-  margin: 24px auto 30px;
   color: var(--muted);
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.6;
-  max-width: 51ch;
-  letter-spacing: -.016em;
-  text-wrap: balance;
+  margin: 21px 0 36px;
+  font-size: clamp(21px, 2.05vw, 34px);
+  font-weight: 580;
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+
+.hero-description span {
+  display: inline-block;
+  color: var(--accent);
+  margin-inline: .32em;
+  font-size: .74em;
+  vertical-align: .09em;
+  user-select: none;
 }
 
 .hero-actions {
@@ -187,63 +229,74 @@
   gap: 14px;
 }
 
-.current-project {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.current-project strong { color: var(--ink); }
-.current-project span {
-  background: var(--accent);
-  width: 7px;
-  height: 7px;
+.scroll-hint {
+  position: absolute;
+  bottom: 5%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  margin-right: 5px;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--soft);
 }
-.current-project:hover strong { color: var(--accent); }
+.scroll-hint svg {
+  animation: nudge 3s infinite ease-in-out;
+  animation-play-state: var(--ambient, paused);
+}
+.scroll-hint:hover { color: var(--accent); background: var(--hover); }
+
+@keyframes nudge {
+  50% { transform: translateY(5px); }
+}
 
 @media (max-width: 1050px) {
-  .hero h1 { font-size: 6.2vw; }
-  .tagline { font-size: 4.8vw; }
-  .hero-description { max-width: min(54vw, 50ch); }
   .sky .block-t { left: 2%; }
   .sky .block-s { right: 6%; }
-  .sky .block-o { left: 11%; }
+  .sky .block-o { left: 9%; }
   .sky .block-l { right: 2%; }
 }
 
 @media (max-width: 740px) {
   .hero {
-    padding-top: calc(var(--header-height) + 54px);
-    padding-bottom: 94px;
-    min-height: clamp(650px, 86svh, 795px);
+    padding-block: 180px 154px;
+    min-height: clamp(610px, 85svh, 780px);
   }
   [data-theme="light"] .hero::before, [data-theme="light"] .hero::after {
     width: 48vw;
     max-height: 24%;
   }
-  .sky .block-t { top: 26%; left: 3%; width: 24%; }
-  .sky .block-s { top: 22%; right: 6%; width: 20%; }
-  .sky .block-o { top: 87%; left: 5%; width: 12%; --drift: 14px; --arrival: 18px; }
-  .sky .block-l { top: 85%; right: 2%; width: 18%; --drift: 32px; --arrival: 14px; }
-  .portrait { width: 106px; margin-bottom: 30px; }
-  .hero h1 { font-size: clamp(32px, 9.1vw, 56px); }
-  .tagline { font-size: clamp(27px, 7vw, 42px); }
-  .hero-description { max-width: 43ch; font-size: 16px; margin: 20px auto 26px; }
+  .sky .block-t { top: 23%; left: 6%; width: min(27%, 108px); --depth: 9px; --drift: -26px; --arrival: -14px; }
+  .sky .block-s { top: 23%; right: 9%; width: min(21%, 110px); --depth: -10px; --arrival: -14px; }
+  .sky .block-o { top: 79%; left: 11%; width: min(14%, 76px); --depth: -8px; --drift: 14px; --arrival: 18px; }
+  .sky .block-l { top: 81%; right: 5%; width: min(25%, 112px); --depth: 11px; --drift: 32px; --arrival: 14px; }
+  .glint:nth-of-type(1) { top: 19%; left: 44%; }
+  .glint:nth-of-type(3) { top: 34%; left: 92%; }
+  .glint:nth-of-type(4) { top: 67%; left: 8%; }
+  .hero h1 { font-size: min(15.8vw, 94px); }
+  .hero-description { font-size: clamp(16px, 4.7vw, 24px); margin: 14px 0 28px; }
   .hero-actions { gap: 10px; }
   .hero .button { padding: 10px 17px; font-size: 14px; min-height: 48px; gap: 8px; }
-  .current-project { font-size: 13px; }
+  .scroll-hint { bottom: 3%; }
 }
 
 @media (max-width: 390px) {
   .hero .button { font-size: 13px; padding: 10px 12px; gap: 6px; }
   .hero .button svg { width: 16px; }
-  .hero-description { font-size: 15px; }
-  .sky .block-o, .sky .block-l { top: 88%; }
+}
+
+/* Use the sides of a landscape phone for the pieces, leaving both actions visible. */
+@media (orientation: landscape) and (min-width: 480px) and (max-width: 1100px) and (max-height: 540px) {
+  .hero {
+    min-height: max(320px, 100svh);
+    padding-block: calc(var(--header-height) + 12px) 50px;
+  }
+  .hero h1 { font-size: min(9.6vw, 84px); }
+  .hero-description { font-size: clamp(15px, 2.65vw, 21px); margin: 9px 0 20px; }
+  .hero-actions { gap: 10px; }
+  .hero .button { font-size: 13px; padding: 9px 12px; min-height: 44px; gap: 6px; }
+  .scroll-hint { bottom: 0; }
+  .sky .block-t { top: 42%; left: 3%; width: min(17%, 30svh); --depth: 8px; --arrival: -12px; }
+  .sky .block-s { top: 40%; right: 7%; width: min(13%, 24svh); --depth: -8px; --arrival: -12px; }
+  .sky .block-o { top: 74%; left: 8%; width: min(8%, 15svh); --depth: -6px; }
+  .sky .block-l { top: 72%; right: 3%; width: min(15.5%, 28svh); --depth: 7px; }
 }

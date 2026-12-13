@@ -1,0 +1,105 @@
+.about-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas: "heading photo" "copy photo";
+  column-gap: clamp(48px, 8vw, 116px);
+  row-gap: 24px;
+  align-content: center;
+  padding: clamp(28px, 4vw, 60px) 0 clamp(72px, 8vw, 116px);
+}
+
+.about-section .section-title { grid-area: heading; align-self: end; }
+.about-copy { grid-area: copy; max-width: 60ch; }
+.about-copy p + p { margin-top: 14px; }
+
+.about-copy a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.about-copy p a {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.about-copy a:hover { color: var(--accent); }
+
+.about-copy .about-resume {
+  margin-top: 16px;
+  color: var(--accent);
+}
+
+.portrait {
+  grid-area: photo;
+  position: relative;
+  width: min(89%, 332px);
+  place-self: center;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+.portrait-frame, .portrait::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 1px solid var(--outline);
+}
+
+.portrait::before {
+  content: "";
+  background: color-mix(in srgb, var(--lavender) 23%, var(--paper));
+  transform: rotate(-6deg);
+}
+
+.portrait-frame {
+  padding: 8px;
+  background: var(--surface);
+  box-shadow: 0 10px 38px #07091624;
+  transform: rotate(3deg);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.portrait::after {
+  content: "";
+  position: absolute;
+  width: 32%;
+  aspect-ratio: 1;
+  bottom: -9%;
+  left: -11%;
+  background: url(../hero/art/t.webp) center / contain no-repeat;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-frame, .portrait::after, .portrait::before { transition: transform .45s ease-out; }
+  html:not([data-motion="off"]) .portrait:hover .portrait-frame {
+    transform: perspective(850px) rotateX(calc(-7deg * var(--dy, 0))) rotateY(calc(8deg * var(--dx, 0)));
+  }
+  html:not([data-motion="off"]) .portrait:hover::before { transform: rotate(-10deg); }
+  html:not([data-motion="off"]) .portrait:hover::after { transform: translate(-6%, -8%) rotate(12deg); }
+}
+
+@media (max-width: 680px) {
+  .about-section {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "photo" "copy";
+    row-gap: 38px;
+    padding-block: 26px 48px;
+  }
+  .portrait { width: min(58vw, 216px); }
+  .portrait-frame { padding: 6px; }
+}
+
+@media print {
+  .about-section .portrait { display: none; }
+  .about-copy p a { text-decoration: none; }
+}

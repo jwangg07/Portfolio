@@ -1,0 +1,158 @@
+[data-ambient][data-in-view] { --ambient: running; }
+body:has(dialog[open]) [data-ambient] { --ambient: paused; }
+.motion-toggle { margin-right: -12px; }
+.motion-toggle svg { width: 19px; height: 19px; }
+
+@media (min-width: 881px) and (max-width: 1000px) {
+  .site-nav { gap: 21px; }
+  .header-actions { gap: 6px; }
+  .resume-link { padding-inline: 13px; }
+}
+
+@media (max-width: 1000px) {
+  .motion-toggle { margin-right: 0; }
+}
+
+@media (max-width: 420px) {
+  .wordmark { font-size: 17px; gap: 5px; }
+  .header-actions { gap: 0; }
+  .header-actions .resume-link { padding-inline: 9px; }
+}
+@media (max-width: 374px) {
+  .wordmark .brand-name { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .header-actions .motion-toggle { display: none; }
+}
+
+:root[data-motion="off"] { scroll-behavior: auto; }
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Hover and keyboard feedback stay local to each link. */
+.site-nav a {
+  position: relative;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .28s;
+}
+
+@media (min-width: 881px) {
+  .site-nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+}
+
+.contact-links a > span { transition: translate .3s; }
+.contact-form :is(input, textarea) { transition: border-color .22s, background-color .22s; }
+.contact-form :is(input, textarea):hover { border-color: var(--soft); }
+.contact-form :is(input, textarea):focus {
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+}
+
+/* Keep the hit area stationary as the artwork follows the pointer. */
+.image-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--surface);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html:not([data-motion="off"]) .contact-links a:hover span { translate: 4px 0; }
+  .image-surface {
+    transition: transform .38s cubic-bezier(.2,.75,.2,1), box-shadow .32s;
+  }
+  html:not([data-motion="off"]) [data-depth]:hover > .image-surface {
+    transform: perspective(850px) translateY(-4px) rotateX(calc(-4deg * var(--dy, 0))) rotateY(calc(5deg * var(--dx, 0)));
+    box-shadow: 0 14px 28px #07081a22;
+  }
+
+  .image-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(circle closest-side, #ffffff2b, transparent);
+    transform: translate(calc(50% * var(--dx, 0)), calc(50% * var(--dy, 0)));
+    opacity: 0;
+    transition: opacity .35s;
+  }
+  html:not([data-motion="off"]) [data-depth]:hover > .image-surface::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root)) {
+    html:not([data-motion="off"]) .site-header::after {
+      content: "";
+      display: block;
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 2px;
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--lavender), var(--aqua), var(--accent));
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+
+  @supports (animation-timeline: view()) {
+    .section-title .piece {
+      animation: slot-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 10%;
+    }
+
+    @keyframes slot-in {
+      from { translate: 0 -20px; rotate: -60deg; opacity: .28; }
+      to { translate: 0 0; rotate: 0deg; opacity: 1; }
+    }
+  }
+}
+
+.margin-art { display: none; }
+
+/* The two outlines stay in the margins, away from the text and previews. */
+@media screen and (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .margin-art {
+    --edge: min(10vw, max(3vw, (100vw - 1216px) / 4));
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100svh;
+    margin-bottom: -100svh;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .margin-art .piece {
+    position: absolute;
+    width: min(3vw, 60px);
+    stroke: currentColor;
+    stroke-width: .45;
+    fill-opacity: .16;
+    opacity: .23;
+    overflow: visible;
+    animation: float-piece 11s ease-in-out infinite alternate;
+    animation-play-state: var(--ambient, paused);
+  }
+  .margin-art .piece-l { top: 32%; left: var(--edge); translate: -50% 0; rotate: 25deg; }
+  .margin-art .piece-s { bottom: 26%; right: var(--edge); translate: 50% 0; rotate: -26deg; animation-delay: -9s; }
+
+  @keyframes float-piece {
+    from { transform: translateY(-20px) rotate(-12deg); }
+    to { transform: translateY(20px) rotate(12deg); }
+  }
+}

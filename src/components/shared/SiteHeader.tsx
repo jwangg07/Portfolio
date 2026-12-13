@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { siteContent } from '@/content/site'
 import Arrow from './Arrow'
+import MotionControl from './MotionControl'
 import { PixelMark } from './PixelBlocks'
 
 function toggleTheme() {
@@ -54,9 +55,10 @@ export default function SiteHeader() {
         <div className="page-width header-inner">
           <a href="#top" aria-label={header.homeLabel} className="wordmark" onClick={() => setOpen(false)}>
             <PixelMark />
-            {header.brand}
+            <span className="brand-name">{header.brand}</span>
           </a>
           <div className="header-actions">
+            <MotionControl />
             <button className="icon-button theme-toggle" aria-label="Switch color theme" title="Switch color theme" onClick={toggleTheme}>
               <svg className="sun" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="4.4" />

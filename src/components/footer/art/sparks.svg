@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80" fill="white">
+  <g id="rays">
+    <path d="M-1-39h2v4h-2zm0 6h2v2h-2zm0 6h2v5h-2zM9-31h2v3H9zm-2 5h2v3H7zm-2 6h2v3H5zM20-30h2v2h-2zm-4 6h2v2h-2zM12-19h2v3h-2zM-9-31h2v2h-2zm2 7h2v3h-2zm-15-9h2v3h-2zm3 5h2v2h-2zm4 7h2v3h-2zm3 5h2v2h-2z"/>
+    <path d="M23-25h2v2h-2zm-4 4h2v2h-2zm-5 5h2v2h-2z"/>
+  </g>
+  <use href="#rays" transform="rotate(90)"/>
+  <use href="#rays" transform="rotate(180)"/>
+  <use href="#rays" transform="rotate(270)"/>
+</svg>

@@ -35,6 +35,7 @@ export default function ProjectPreview({ project, onOpen }: PreviewProps) {
   return (
     <a
       href={project.imageSrc}
+      data-depth
       className="project-preview"
       aria-label={`Enlarge ${project.title} preview`}
       aria-haspopup="dialog"
@@ -44,12 +45,14 @@ export default function ProjectPreview({ project, onOpen }: PreviewProps) {
         onOpen()
       }}
     >
-      {image}
-      {project.previewMotion && <PreviewMotion effect={project.previewMotion} />}
-      <span className="expand" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5" />
-        </svg>
+      <span className="image-surface">
+        {image}
+        {project.previewMotion && <PreviewMotion effect={project.previewMotion} />}
+        <span className="expand" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5" />
+          </svg>
+        </span>
       </span>
     </a>
   )

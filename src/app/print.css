@@ -16,9 +16,9 @@
   main .hero { order: -2; }
   body { font-size: 10pt; line-height: 1.38; }
 
-  .skip-link, .site-header, .site-footer, dialog, .sky, .hero-actions, .tagline,
-  .hero::before, .hero::after, .current-project, .view-switch, .project-preview,
-  .experience-images, .contact-copy h2, .contact-copy > p, .contact-form, .piece, .arrow, .contact-icon {
+  .skip-link, .site-header, .site-footer, dialog, .sky, .hero-actions, .scroll-hint,
+  .hero::before, .hero::after, .view-switch, .project-preview,
+  .company-logo, .experience-images, .contact-copy h2, .contact-copy > p, .contact-form, .piece, .arrow, .contact-icon {
     display: none !important;
   }
 
@@ -32,7 +32,6 @@
     text-align: left;
   }
 
-  main .portrait { float: right; width: 62pt; margin: 0 0 0 16pt; box-shadow: none; }
   main .hero h1 { font-size: 27pt; }
   main .hero-description { font-size: 11pt; line-height: 1.4; text-wrap: wrap; max-width: none; margin: 6pt 0 8pt; }
   main .section-title { font-size: 16pt; margin-bottom: 9pt; }
@@ -53,11 +52,12 @@
   main .project-grid[data-view] .project-links { margin: 4pt 0 0; font-size: 8pt; gap: 10pt; }
   main :is(.project-links, .about-copy, .contact-links) a { min-height: 0; text-decoration: underline; color: var(--accent); }
 
+  main .company { display: block; margin: 0 0 2pt; }
   main .experience-role { font-size: 10pt; }
   main .experience-summary { max-width: none; margin-top: 2pt; }
   main .about-copy { font-size: 10pt; line-height: 1.4; text-wrap: wrap; }
   main .about-copy p + p { margin-top: 4pt; }
-  main .about-copy a { margin-top: 5pt; font-size: 9pt; }
+  main .about-copy .about-resume { margin-top: 5pt; font-size: 9pt; }
   main .contact-section { order: -1; padding: 0 0 12pt; border: 0; }
   main .contact-links { display: flex; justify-content: space-between; flex-wrap: wrap; }
   main .contact-links a { font-size: 9pt; }

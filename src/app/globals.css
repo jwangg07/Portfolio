@@ -39,8 +39,10 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 22px);
+  scroll-padding-top: var(--header-height);
 }
+
+:is(.project-card, .about-section, :focus-visible) { scroll-margin-top: 22px; }
 
 body {
   margin: 0;
@@ -204,6 +206,7 @@ button {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -.055em;
+  word-spacing: .075em;
 }
 
 .pixel-mark {
@@ -321,7 +324,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .game-dialog .dialog-close { outline-color: #c1fc5a; outline-offset: -2px; }
 .game-loading { padding: 45px; text-align: center; }
 
-.about-section, .contact-section {
+.contact-section {
   display: grid;
   grid-template-columns: 2fr 3fr;
   align-items: start;
@@ -339,9 +342,7 @@ body:has(dialog[open]) { overflow: hidden; }
   text-wrap: pretty;
 }
 
-.about-copy p + p { margin-top: 14px; }
-
-.about-copy a, .contact-links a, .site-footer a {
+.about-resume, .contact-links a, .site-footer a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -351,7 +352,6 @@ body:has(dialog[open]) { overflow: hidden; }
   font-weight: 650;
 }
 
-.about-copy a { margin-top: 18px; color: var(--accent); }
 .contact-copy .section-title { display: block; }
 .contact-copy > p { margin-block: 18px 24px; max-width: 380px; }
 .contact-links { display: grid; justify-items: start; gap: 4px; }
@@ -359,7 +359,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .contact-icon { width: 19px; height: 19px; flex: none; }
 .contact-links .arrow { color: var(--soft); }
 :is(.contact-links, .site-footer) a:hover { color: var(--accent); }
-.about-copy a:hover { color: var(--accent-hover); }
 
 .contact-form, .contact-fields, .contact-form label {
   display: grid;
@@ -396,13 +395,12 @@ body:has(dialog[open]) { overflow: hidden; }
 [data-theme="light"] .form-feedback[data-error="true"] { color: #b22625; }
 .form-feedback:empty { margin-top: -20px; }
 
-.site-footer {
+.footer-links {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding-block: 23px;
-  border-top: 1px solid var(--line);
+  padding-block: 16px;
   font: 13px var(--mono);
   color: var(--soft);
 }
@@ -434,11 +432,11 @@ body:has(dialog[open]) { overflow: hidden; }
   .wordmark { font-size: 19px; gap: 8px; }
   .pixel-mark { width: 21px; }
   .section-title { letter-spacing: -.05em; gap: 10px; }
-  .about-section, .contact-section { grid-template-columns: 1fr; padding-block: 46px; }
+  .contact-section { grid-template-columns: 1fr; padding-block: 46px; }
   .contact-copy > p { margin-block: 14px; }
   .resume-link { font-size: 13px; min-height: 38px; padding: 6px 12px; gap: 5px; }
   .header-actions { gap: 3px; }
-  .site-footer { font-size: 11px; }
+  .footer-links { font-size: 11px; }
   .site-footer a { font-size: 13px; }
 }
 
@@ -458,8 +456,8 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 /* Keep page selection focused on Jerry's work. Form values stay editable and selectable. */
-.skip-link, .portrait, .current-project, .project-preview, .project-links,
-.experience-images, .about-copy a, .contact-form label, .site-footer {
+.skip-link, .portrait, .project-preview, .project-links,
+.experience-images, .about-resume, .contact-form label, .site-footer {
   user-select: none;
 }
 .contact-form :is(input, textarea) { user-select: text; }

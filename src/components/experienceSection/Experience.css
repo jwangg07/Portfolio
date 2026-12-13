@@ -18,10 +18,21 @@
   position: relative;
   border-radius: 14px;
   aspect-ratio: 1.3;
-  overflow: hidden;
-  background: var(--surface);
 }
 .experience-image img { object-fit: cover; }
+
+.company { display: flex; align-items: center; gap: 17px; margin-bottom: 22px; }
+.company-logo {
+  display: block;
+  position: relative;
+  width: 64px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  transition: transform .35s;
+}
+.company-logo img { object-fit: contain; border-radius: inherit; }
+.company:has(a:hover) .company-logo { transform: rotate(-6deg); }
 
 .experience-date {
   color: var(--soft);
@@ -29,7 +40,7 @@
 }
 
 .experience-entry h3 {
-  margin: 6px 0 3px;
+  margin: 0 0 3px;
   font-size: clamp(26px, 2.3vw, 34px);
   font-weight: 750;
   line-height: 1.3;
@@ -40,7 +51,7 @@
 .experience-entry a:hover { color: var(--accent); }
 .experience-entry .arrow { width: .7em; }
 .experience-role { font-weight: 650; font-size: clamp(17px, 1.35vw, 20px); letter-spacing: -.015em; }
-.experience-summary { margin-top: 12px; max-width: 40ch; color: var(--muted); text-wrap: pretty; }
+.experience-summary { margin-top: 6px; max-width: 40ch; color: var(--muted); text-wrap: pretty; }
 
 @media (max-width: 960px) {
   .experience-entry { grid-template-columns: 1fr 1.4fr; gap: 32px; }

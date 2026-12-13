@@ -3,18 +3,19 @@
 import Image from 'next/image'
 import { useState } from 'react'
 
-type EventPhotoProps = {
+type ExperienceImageProps = {
+  logo?: boolean
   src: string
   alt: string
   fallback: string
   fallbackAlt: string
 }
 
-export default function EventPhoto({ src, alt, fallback, fallbackAlt }: EventPhotoProps) {
+export default function ExperienceImage({ src, alt, fallback, fallbackAlt, logo }: ExperienceImageProps) {
   const [failed, setFailed] = useState(false)
 
-  return (
-    <picture className="experience-image">
+  const image = (
+    <picture className={logo ? 'company-logo' : 'image-surface'}>
       <source media="(scripting: none)" srcSet={fallback} />
       <Image
         src={failed ? fallback : src}
@@ -25,4 +26,6 @@ export default function EventPhoto({ src, alt, fallback, fallbackAlt }: EventPho
       />
     </picture>
   )
+
+  return logo ? image : <div className="experience-image" data-depth>{image}</div>
 }

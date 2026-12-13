@@ -10,8 +10,10 @@ public/                         Portrait, optimized screenshots, and experience 
 src/
   app/                          Routes, local fonts, global styles, and print layout
   components/hero/              Intro and pre-rendered artwork
+  components/aboutSection/      Bio and portrait
   components/projectsSection/   Grid, list, and screenshot viewer
-  components/experienceSection/ Internship details and photo fallbacks
+  components/experienceSection/ Internship details, company logo, and event images
+  components/footer/            Vancouver waterfront, ferry, and fireworks
   components/buildMode/         Game and leaderboard
   components/shared/            Header, icons, and shared controls
   content/                      Site copy, links, and project records
@@ -31,8 +33,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - Edit the introduction, resume URL, and contact links in `src/content/site.ts`. Edit project descriptions and links in `src/content/projects.ts`.
 - The optional `previewMotion` values `letter` and `route` are drawn to fit the Mini Mailroom and MailBuds screenshots. Remove the property or update `PreviewMotion.tsx` if the corresponding screenshot changes.
-- The experience section tries the original CaterDash event photos first. The two local illustrations in `public/experience/` cover unavailable photos and browsers with scripting disabled.
-- The four hero pieces are transparent WebPs in `src/components/hero/art/`. CSS handles motion and honors the reduced motion preference. Both themes share the artwork.
+- The experience section uses the logo and photos from CaterDash’s website. A monogram and two illustrations in `public/experience/` cover unavailable images and browsers with scripting disabled.
+- The four hero pieces are transparent WebPs in `src/components/hero/art/`. The footer uses one pixel-art skyline per theme in `src/components/footer/art/`. Click or tap the sky, or focus the button and press Enter, to launch fireworks.
+- `MotionControl.tsx` pauses ambient animations outside the viewport and limits pointer effects to mouse input. The header remembers the visitor’s pause setting. The operating system’s reduced motion setting takes priority.
 
 Run `npm run lint` and `npm run build` before shipping. Use `npm run start` to check the production build. Test the gallery with arrow keys, Escape, and touch swipes. Check that selecting and copying the page includes all six projects and the internship in either view. Print preview uses the same content in a compact layout.
 

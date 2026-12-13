@@ -1,5 +1,6 @@
 .projects-section {
-  padding-bottom: clamp(62px, 7.2vw, 105px);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(62px, 7.2vw, 105px);
 }
 
 .projects-heading,
@@ -60,12 +61,10 @@
   flex: none;
   aspect-ratio: 16 / 9;
   border-radius: 15px;
-  background: var(--surface);
-  overflow: hidden;
   cursor: zoom-in;
 }
 
-.project-preview::after {
+.project-preview .image-surface::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -149,10 +148,11 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  a.project-preview:not(:has(.preview-motion)):is(:hover,:focus-visible) .project-image { scale: 1.04; }
+  html:not([data-motion="off"]) a.project-preview:not(:has(.preview-motion)):is(:hover,:focus-visible) .project-image { scale: 1.04; }
 }
 
 .project-placeholder {
+  background: var(--surface);
   display: grid;
   place-content: center;
   color: var(--muted);
@@ -264,6 +264,7 @@
 .preview-content .project-preview {
   height: min(62dvh, 60vw);
   aspect-ratio: auto;
+  overflow: hidden;
   cursor: default;
   background: #06070a;
 }
@@ -276,7 +277,6 @@
 @keyframes preview-in {
   from { opacity: .5; transform: scale(.99); }
 }
-.preview-content .project-preview::after { border: none; }
 .preview-controls { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .preview-controls .project-links { margin: 0; }
 .preview-pagination { gap: 8px; }

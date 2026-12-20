@@ -1,3 +1,7 @@
+export type ProjectSlide =
+  | { youtubeId: string }
+  | { imageSrc: string, imageAlt: string, thumbnailSrc?: string }
+
 export type PortfolioProject = {
   title: string
   date?: string
@@ -5,9 +9,8 @@ export type PortfolioProject = {
   stack: string
   imageSrc?: string
   imageAlt?: string
-  additionalImages?: { imageSrc: string, imageAlt: string }[]
+  gallery?: ProjectSlide[]
   previewVideo?: string
-  previewMotion?: 'letter' | 'route'
   githubUrl: string
   devpostUrl: string
   projectUrl: string

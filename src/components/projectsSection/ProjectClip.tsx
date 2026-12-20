@@ -1,55 +1,38 @@
 import { useEffect, useRef } from 'react'
 
-type ClipProps = {
-  src: string
-  active: boolean
-}
-
-export default function ProjectClip({ src, active }: ClipProps) {
+export default function ProjectClip({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     const video = ref.current
-    if (!active || !video) return
+    if (!video) return
 
-    let finished = false
+    let started = false
     let inView = false
     let timer: number
-
-    const release = () => {
-      if (!video.paused) return
-      video.removeAttribute('src')
-      video.load()
-    }
 
     const stop = () => {
       window.clearTimeout(timer)
       if (!video.hasAttribute('src')) return
-      video.pause()
       video.removeAttribute('data-playing')
-      // Retain the last frame only while it fades back to the screenshot.
-      const [fade] = video.getAnimations()
-      if (fade) fade.finished.then(release, release)
-      else release()
-    }
-
-    const finish = () => {
-      finished = true
-      stop()
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
     }
 
     const sync = () => {
-      if (finished) return
       if (!inView || document.hidden) {
         stop()
         return
       }
 
-      // Skip cards the pointer just crosses. Keep the screenshot until playback succeeds.
+      // One attempt per hover, even if the tab or card becomes visible again.
+      if (started) return
       window.clearTimeout(timer)
       timer = window.setTimeout(() => {
+        started = true
         video.src = src
-        video.play().catch(() => { /* Interrupted or blocked playback leaves the screenshot in place. */ })
+        video.play().catch(stop)
       }, 75)
     }
 
@@ -58,16 +41,18 @@ export default function ProjectClip({ src, active }: ClipProps) {
       inView = entry.isIntersecting
       sync()
     })
-    video.addEventListener('ended', finish)
+    video.addEventListener('ended', stop)
+    video.addEventListener('error', stop)
     observer.observe(video)
     document.addEventListener('visibilitychange', sync)
     return () => {
-      video.removeEventListener('ended', finish)
+      video.removeEventListener('ended', stop)
+      video.removeEventListener('error', stop)
       observer.disconnect()
       document.removeEventListener('visibilitychange', sync)
       stop()
     }
-  }, [active, src])
+  }, [src])
 
   return (
     <video
@@ -79,7 +64,6 @@ export default function ProjectClip({ src, active }: ClipProps) {
       preload="none"
       disablePictureInPicture
       onPlaying={event => event.currentTarget.toggleAttribute('data-playing', !event.currentTarget.paused)}
-      onError={event => event.currentTarget.removeAttribute('data-playing')}
     />
   )
 }

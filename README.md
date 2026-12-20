@@ -11,7 +11,7 @@ src/
   app/                          Routes, local fonts, global styles, and print layout
   components/hero/              Intro, ListenBrainz status, and pre-rendered artwork
   components/aboutSection/      Bio and portrait
-  components/projectsSection/   Grid, list, and screenshot viewer
+  components/projectsSection/   Grid, list, hover previews, and project galleries
   components/experienceSection/ Internship details, company logo, and event images
   components/footer/            Vancouver waterfront, ferry, and fireworks
   components/buildMode/         Game and leaderboard
@@ -32,22 +32,26 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Editing the portfolio
 
 - Edit the introduction, resume URL, and contact links in `src/content/site.ts`. Edit project descriptions and links in `src/content/projects.ts`.
-- Each project's optional `previewVideo` in `src/content/projects.ts` points to a silent hover loop. The screenshot remains the link target and gallery image.
+- Each project uses `imageSrc` for its card and direct image link. Add `previewVideo` for a short hover demo or `gallery` for a sequence of slides.
 - The experience section uses the logo and photos from CaterDash’s website. A monogram and two illustrations in `public/experience/` cover unavailable images and browsers with scripting disabled.
 - The four hero pieces are transparent WebPs in `src/components/hero/art/`. The footer uses one pixel-art skyline per theme in `src/components/footer/art/`. Click or tap the sky, or focus the button and press Enter, to launch fireworks.
 - `MotionControl.tsx` pauses ambient animations outside the viewport and limits pointer effects to mouse input. The header remembers the visitor’s pause setting. The operating system’s reduced motion setting takes priority.
 
 Run `npm run lint` and `npm run build` before shipping. Use `npm run start` to check the production build. Test the gallery with arrow keys, Escape, and touch swipes. Check that selecting and copying the page includes all six projects and the internship in either view. Print preview uses the same content in a compact layout.
 
-Each gallery opens with the project’s main screenshot. To add more images, place them under `public/projects/` and add `additionalImages: [{ imageSrc: '/projects/detail.webp', imageAlt: 'Description of this view' }]` to the corresponding record in `src/content/projects.ts`. Arrows and swipe navigation appear only for projects with multiple images.
-
 ### Project hover previews
 
-Hover a card or tab to one of its links to play its four-second animation once. Leaving the card and returning replays it. Only the active, visible card loads video. A tap opens the screenshot directly. Paused animations, reduced motion, and the small square list thumbnails keep the still image.
+MailBuds, Oboxle and Findr each have a muted excerpt from the original demo. Hover the card or tab into it to play the clip once. The screenshot stays underneath while the clip loads and returns when playback ends or the pointer leaves. Leave and re-enter to replay. Touch, reduced motion, the site pause control and small square list thumbnails keep the still image.
 
-To restore the original effects across the site, set `videoPreviewsEnabled` to `false` in `src/components/projectsSection/ProjectPreview.tsx`. To restore one card, remove its `previewVideo` field. The original `previewMotion` values keep Mini Mailroom’s letter and MailBuds’ route available. The other cards use the original zoom.
+To add a clip, export a silent 16:9 H.264 MP4 with fast start, 2–4 seconds long. Save it in `public/projects/optimized/motion/` and set the project’s `previewVideo` to its public path. Omit that field to keep the card static. Files in `public/projects/optimized/` use immutable caching, so include the first 12 characters of each file’s SHA-256 hash in its name.
 
-The titles and punchlines are part of the MP4s. To replace a loop, export a silent 16:9 H.264 MP4 with fast start (the current files are 768 × 432 at 24 fps). Use a new filename in `public/projects/optimized/motion/` and update `previewVideo` to match. This directory uses immutable caching. The current filenames include the first 12 characters of each file’s SHA-256 hash.
+### Project galleries
+
+The ordered slides live in `src/content/project-galleries.ts`. Put the YouTube video ID first when a demo is available, followed by screenshots with descriptive alt text. The player loads only on Play. Switching slides or closing the dialog removes it. Use the thumbnails, previous and next buttons, left and right keys, or swipe on a screenshot. Escape closes the dialog.
+
+Use `projectImages` to reuse the card screenshot in the sequence. For other images, store an optimized WebP in `public/projects/optimized/gallery/` and a small thumbnail under `thumbs/`. Projects without a gallery open their original screenshot.
+
+The videos and screenshot order follow [MailBuds](https://devpost.com/software/mailbuds), [Oboxle](https://devpost.com/software/oboxle), and [Findr](https://devpost.com/software/findr-ebl63c). The Findr and Oboxle screenshots come from the projects’ repositories. MailBuds uses the portfolio globe screenshot and frames from its demo.
 
 ## ListenBrainz listening status
 

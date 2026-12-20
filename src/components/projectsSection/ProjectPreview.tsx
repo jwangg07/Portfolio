@@ -46,7 +46,7 @@ export default function ProjectPreview({ project, active = false, onOpen }: Prev
       }}
     >
       {image}
-      {active && project.previewVideo && <ProjectClip src={project.previewVideo} />}
+      {project.previewVideo && <ProjectClip src={project.previewVideo} active={active} />}
       <span className="expand" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5" />
